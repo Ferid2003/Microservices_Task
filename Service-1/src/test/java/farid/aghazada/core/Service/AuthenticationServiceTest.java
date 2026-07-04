@@ -4,8 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
-import java.util.Date;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 import static org.mockito.Mockito.verify;
@@ -27,7 +25,7 @@ import org.springframework.security.core.Authentication;
 import farid.aghazada.core.DTO.AuthenticationResponseDto;
 import farid.aghazada.core.Entity.User;
 import farid.aghazada.core.Exception.UserLockedException;
-import farid.aghazada.core.Security.JwtService;
+import farid.aghazada.common.Security.JwtService;
 import farid.aghazada.core.Security.UserPrincipal;
 
 @ExtendWith(MockitoExtension.class)

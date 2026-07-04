@@ -3,14 +3,15 @@ package farid.aghazada.core.Aspect;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.slf4j.MDC;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
 public class LoggingAspect {
 
-    private final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Around("execution(* farid.aghazada.core.Controller.*.*(..))")
     public Object logRestCall(ProceedingJoinPoint joinPoint) throws Throwable {
@@ -25,14 +26,14 @@ public class LoggingAspect {
     private Object logCall(String layer, ProceedingJoinPoint joinPoint) throws Throwable {
         String method = joinPoint.getSignature().toShortString();
 
-        logger.info("[{}] [{}] -> {}", MDC.get("transactionId"), layer, method);
+        logger.info("[{}] -> {}", layer, method);
 
         try {
             Object result = joinPoint.proceed();
-            logger.info("[{}] [{}] <- {}", MDC.get("transactionId"), layer, method);
+            logger.info("[{}] <- {}", layer, method);
             return result;
         } catch (Exception e) {
-            logger.error("[{}] [{}] <- {} threw: {}", MDC.get("transactionId"), layer, method, e.getMessage());
+            logger.error("[{}] <- {} threw: {}", layer, method, e.getMessage());
             throw e;
         }
     }

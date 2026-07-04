@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import farid.aghazada.service2.DTO.MonthSummaryDto;
 import farid.aghazada.service2.DTO.TrainerSummaryResponseDto;
 import farid.aghazada.service2.DTO.YearSummaryDto;
-import farid.aghazada.service2.Security.JwtService;
+import farid.aghazada.common.Security.JwtService;
 import farid.aghazada.service2.Service.WorkloadService;
 
 @WebMvcTest(WorkloadController.class)

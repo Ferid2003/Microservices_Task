@@ -21,7 +21,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import farid.aghazada.core.DTO.Training.TrainingCreationDto;
 import farid.aghazada.core.DTO.Workload.ActionType;
-import farid.aghazada.core.DTO.Workload.WorkloadCreationDto;
 import farid.aghazada.core.Entity.Trainee;
 import farid.aghazada.core.Entity.Trainer;
 import farid.aghazada.core.Entity.Training;

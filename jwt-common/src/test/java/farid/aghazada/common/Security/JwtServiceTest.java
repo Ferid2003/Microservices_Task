@@ -1,16 +1,13 @@
-package farid.aghazada.core.Service;
+package farid.aghazada.common.Security;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.test.util.ReflectionTestUtils;
-
-import farid.aghazada.core.Security.JwtService;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 class JwtServiceTest {
@@ -33,7 +30,7 @@ class JwtServiceTest {
 
     @Test
     void generateTokenReturnsNonEmptyToken() {
-        String token = jwtService.generateToken("Jane.Doe" ,0);
+        String token = jwtService.generateToken("Jane.Doe", 0);
         assertThat(token).isNotBlank();
     }
 
@@ -67,7 +64,7 @@ class JwtServiceTest {
         String token = jwtService.generateToken("Jane.Doe", 0);
         String tamperedToken = token.substring(0, token.length() - 5) + "XXXXX";
         assertThatThrownBy(() -> jwtService.extractUsername(tamperedToken))
-            .isInstanceOf(Exception.class);
+                .isInstanceOf(Exception.class);
     }
 
     @Test
@@ -75,7 +72,6 @@ class JwtServiceTest {
         String token = jwtService.generateToken("Jane.Doe", 0);
         String tamperedToken = token.substring(0, token.length() - 5) + "XXXXX";
         assertThatThrownBy(() -> jwtService.validateToken(tamperedToken, "Jane.Doe"))
-            .isInstanceOf(Exception.class);
+                .isInstanceOf(Exception.class);
     }
-
 }

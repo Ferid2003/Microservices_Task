@@ -1,14 +1,12 @@
 package farid.aghazada.core.Feign;
 
-import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import jakarta.servlet.http.HttpServletRequest;
-
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Component
 public class FeignRequestInterceptor implements RequestInterceptor {
@@ -23,11 +21,10 @@ public class FeignRequestInterceptor implements RequestInterceptor {
             if (authHeader != null) {
                 template.header("Authorization", authHeader);
             }
-        }
-
-        String transactionId = MDC.get("transactionId");
-        if (transactionId != null) {
-            template.header("X-Transaction-Id", transactionId);
+            String traceId = (String) request.getAttribute("traceId");
+            if (traceId != null) {
+                template.header("X-Trace-Id", traceId);
+            }
         }
     }
 }

@@ -19,6 +19,7 @@ import farid.aghazada.core.Exception.UserNotFoundException;
 import farid.aghazada.core.Repository.UserRepository;
 import farid.aghazada.core.Service.CustomUserDetailsService;
 import farid.aghazada.core.Service.TokenCacheService;
+import farid.aghazada.common.Security.JwtService;
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter{

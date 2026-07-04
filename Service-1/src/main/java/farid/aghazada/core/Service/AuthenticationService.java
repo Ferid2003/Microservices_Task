@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import farid.aghazada.core.DTO.AuthenticationResponseDto;
 import farid.aghazada.core.Exception.UserLockedException;
 import farid.aghazada.core.Repository.UserRepository;
-import farid.aghazada.core.Security.JwtService;
+import farid.aghazada.common.Security.JwtService;
 import farid.aghazada.core.Security.UserPrincipal;
 
 @Service
